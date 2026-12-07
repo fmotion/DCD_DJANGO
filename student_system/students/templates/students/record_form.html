@@ -1,0 +1,11 @@
+{% extends 'students/base.html' %}
+{% block title %}{{ entity_label }} | Student System{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% if object %}Edit{% else %}Add{% endif %} {{ entity_label }}</h1><p class="muted">Enter the {{ entity_label|lower }} details below.</p></div></div>
+<section class="card"><form method="post" novalidate>{% csrf_token %}
+  {% if not object %}<div class="field"><label for="id_preview">{{ entity_label }} ID</label><input id="id_preview" value="{{ id_preview }}" readonly aria-readonly="true"><span class="help">Auto-generated preview. Your saved ID will appear on the details page.</span></div>{% endif %}
+  {% for field in form %}<div class="field"><label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} <span aria-hidden="true">*</span>{% endif %}</label>{{ field }}{% if field.name == 'course' %}<span class="help">Need a new option? <a href="{% url 'course_create' %}">Add a course</a>.</span>{% endif %}{% if field.help_text %}<span class="help">{{ field.help_text }}</span>{% endif %}{% for error in field.errors %}<p class="errors">{{ error }}</p>{% endfor %}</div>{% endfor %}
+  {% for error in form.non_field_errors %}<p class="errors">{{ error }}</p>{% endfor %}
+  <div class="actions"><button class="btn primary" type="submit">Save {{ entity_label }}</button><a class="btn secondary" href="{% if object %}{% url entity|add:'_detail' object.pk %}{% else %}{% url entity|add:'_list' %}{% endif %}">Cancel</a></div>
+</form></section>
+{% endblock %}
