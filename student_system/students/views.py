@@ -133,7 +133,7 @@ def _course_form(request, pk=None):
     if request.method == 'POST':
         if form.is_valid():
             saved_course = form.save()
-            messages.success(request, f'Course "{saved_course.name}" saved successfully.')
+            messages.success(request, f'Course "{saved_course}" saved successfully.')
             return redirect('course_list')
         messages.error(request, 'Please correct the errors below.')
     return render(request, 'students/course_form.html', {'form': form, 'object': course})
@@ -156,6 +156,6 @@ def course_delete(request, pk):
         except ProtectedError:
             messages.error(request, 'This course cannot be deleted because students or teachers are assigned to it.')
             return redirect('course_list')
-        messages.success(request, f'Course "{course.name}" deleted successfully.')
+        messages.success(request, f'Course "{course}" deleted successfully.')
         return redirect('course_list')
     return render(request, 'students/course_confirm_delete.html', {'object': course})

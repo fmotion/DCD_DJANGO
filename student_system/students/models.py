@@ -58,17 +58,33 @@ class PersonFields(models.Model):
 
 
 class Course(models.Model):
+    code = models.CharField(max_length=20, unique=True)
     name = models.CharField(max_length=100, unique=True)
 
     class Meta:
         ordering = ['name']
 
+    def clean(self):
+        super().clean()
+        if self.code:
+            self.code = self.code.strip().upper()
+
+    def save(self, *args, **kwargs):
+        self.code = self.code.strip().upper()
+        super().save(*args, **kwargs)
+
     def __str__(self):
-        return self.name
+        return f'{self.code} - {self.name}' if self.name else self.code
 
 
 class Student(PersonFields):
-    course = models.ForeignKey(Course, on_delete=models.PROTECT, related_name='students')
+    course = models.ForeignKey(
+        Course,
+        to_field='code',
+        db_column='course',
+        on_delete=models.PROTECT,
+        related_name='students',
+    )
 
     def save(self, *args, **kwargs):
         if not self.pk:
@@ -81,7 +97,14 @@ class Student(PersonFields):
 
 class Teacher(PersonFields):
     department = models.CharField(max_length=100)
-    course = models.ForeignKey(Course, on_delete=models.PROTECT, related_name='teachers', null=True)
+    course = models.ForeignKey(
+        Course,
+        to_field='code',
+        db_column='course',
+        on_delete=models.PROTECT,
+        related_name='teachers',
+        null=True,
+    )
 
     def save(self, *args, **kwargs):
         if not self.pk:

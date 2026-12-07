@@ -23,5 +23,5 @@ class TeacherAdmin(PersonAdmin):
 
 @admin.register(Course)
 class CourseAdmin(admin.ModelAdmin):
-    list_display = ('name',)
-    search_fields = ('name',)
+    list_display = ('code', 'name')
+    search_fields = ('code', 'name')

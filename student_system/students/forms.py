@@ -37,8 +37,12 @@ class TeacherForm(PersonForm):
 
 
 class CourseForm(forms.ModelForm):
+    code = forms.CharField(max_length=20, min_length=2)
     name = forms.CharField(max_length=100, min_length=2)
 
     class Meta:
         model = Course
-        fields = ('name',)
+        fields = ('code', 'name')
+
+    def clean_code(self):
+        return self.cleaned_data['code'].strip().upper()

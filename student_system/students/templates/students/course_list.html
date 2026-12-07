@@ -2,7 +2,7 @@
 {% block title %}Courses | Student System{% endblock %}
 {% block content %}
 <div class="page-head"><div><h1>Courses</h1><p class="muted">Add and manage the courses available to students and teachers.</p></div><a class="btn primary" href="{% url 'course_create' %}">+ Add Course</a></div>
-<section class="card"><div class="table-wrap"><table><thead><tr><th>Course</th><th>Students</th><th>Teachers</th><th>Actions</th></tr></thead><tbody>
-{% for course in records %}<tr><td>{{ course.name }}</td><td>{{ course.student_count }}</td><td>{{ course.teacher_count }}</td><td><div class="actions"><a class="btn secondary small" href="{% url 'course_edit' course.pk %}">Edit</a><a class="btn danger small" href="{% url 'course_delete' course.pk %}">Delete</a></div></td></tr>{% empty %}<tr><td colspan="4">No courses yet. Add a course to make it available in Student and Teacher forms.</td></tr>{% endfor %}
+<section class="card"><div class="table-wrap"><table><thead><tr><th>Course code</th><th>Course name</th><th>Students</th><th>Teachers</th><th>Actions</th></tr></thead><tbody>
+{% for course in records %}<tr><td>{{ course.code }}</td><td>{{ course.name }}</td><td>{{ course.student_count }}</td><td>{{ course.teacher_count }}</td><td><div class="actions"><a class="btn secondary small" href="{% url 'course_edit' course.pk %}">Edit</a><a class="btn danger small" href="{% url 'course_delete' course.pk %}">Delete</a></div></td></tr>{% empty %}<tr><td colspan="5">No courses yet. Add a course to make it available in Student and Teacher forms.</td></tr>{% endfor %}
 </tbody></table></div></section>
 {% endblock %}
