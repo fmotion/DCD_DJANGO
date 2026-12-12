@@ -69,7 +69,7 @@ def teacher_detail(request, pk):
     return _record_detail(request, Teacher, 'teacher', 'Teacher', pk)
 
 
-def _record_form(request, form_class, model, entity, entity_label, pk=None):
+def _record_form(request, form_class, model, entity, entity_label, pk=None, template_name='students/record_form.html'):
     record = get_object_or_404(model, pk=pk) if pk else None
     form = form_class(request.POST or None, instance=record)
     if request.method == 'POST':
@@ -78,18 +78,18 @@ def _record_form(request, form_class, model, entity, entity_label, pk=None):
             messages.success(request, f'{entity_label} saved successfully.')
             return redirect(f'{entity}_detail', pk=saved_record.pk)
         messages.error(request, 'Please correct the errors below.')
-    return render(request, 'students/record_form.html', {
+    return render(request, template_name, {
         'form': form, 'object': record, 'entity': entity, 'entity_label': entity_label,
         'id_preview': record.pk if record else preview_identifier('SC' if entity == 'student' else 'TC'),
     })
 
 
 def student_create(request):
-    return _record_form(request, StudentForm, Student, 'student', 'Student')
+    return _record_form(request, StudentForm, Student, 'student', 'Student', template_name='students/student_form.html')
 
 
 def student_edit(request, pk):
-    return _record_form(request, StudentForm, Student, 'student', 'Student', pk)
+    return _record_form(request, StudentForm, Student, 'student', 'Student', pk, 'students/student_form.html')
 
 
 def teacher_create(request):

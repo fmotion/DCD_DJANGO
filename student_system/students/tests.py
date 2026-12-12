@@ -16,6 +16,7 @@ class StudentTeacherCrudTests(TestCase):
 
     def test_student_crud_filter_pagination_and_identifier(self):
         create_page = self.client.get(reverse('student_create'))
+        self.assertTemplateUsed(create_page, 'students/student_form.html')
         self.assertRegex(create_page.context['id_preview'], r'^\d{2}-SC-0001$')
         self.assertContains(create_page, create_page.context['id_preview'])
         response = self.client.post(reverse('student_create'), self.student_data())
