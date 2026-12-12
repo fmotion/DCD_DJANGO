@@ -1,11 +1,11 @@
 <div class="page-head"><div><h1>{{ entity_label }}s</h1><p class="muted">Browse and manage {{ entity_label|lower }} records.</p></div><a class="btn primary" href="{% url entity|add:'_create' %}">+ Add {{ entity_label }}</a></div>
 <section class="card">
   <form method="get" class="filters">
-    <div class="field" style="margin:0;flex:2"><label for="q">Search</label><input id="q" name="q" value="{{ search_query }}" placeholder="Name, email or ID"></div>
+    <div class="field" style="margin:0;flex:2"><label for="q">Search</label><input id="q" name="q" value="{{ search_query }}" placeholder="{% if entity == 'student' %}Name, email or code{% else %}Name, email or ID{% endif %}"></div>
     <div class="field" style="margin:0;flex:1"><label for="filter">{{ filter_label }}</label><select id="filter" name="{{ filter_field }}"><option value="">All courses</option>{% for option in filter_options %}<option value="{{ option.code }}" {% if option.code == filter_value %}selected{% endif %}>{{ option }}</option>{% endfor %}</select></div>
     <button class="btn primary" type="submit">Filter</button><a class="btn secondary" href="{% url entity|add:'_list' %}">Clear</a>
   </form>
-  <div class="table-wrap"><table><thead><tr><th>ID</th><th>Full name</th><th>{{ filter_label }}</th><th>Email</th><th>Actions</th></tr></thead><tbody>
+  <div class="table-wrap"><table><thead><tr><th>{% if entity == 'student' %}Code{% else %}ID{% endif %}</th><th>Full name</th><th>{{ filter_label }}</th><th>Email</th><th>Actions</th></tr></thead><tbody>
   {% for record in records %}<tr><td>{{ record.pk }}</td><td><a href="{% url entity|add:'_detail' record.pk %}">{{ record.full_name|default:'-' }}</a></td><td>{{ record.course|default:'-' }}</td><td>{{ record.email|default:'-' }}</td><td><div class="actions"><a class="btn secondary small" href="{% url entity|add:'_edit' record.pk %}">Edit</a><a class="btn danger small" href="{% url entity|add:'_delete' record.pk %}">Delete</a></div></td></tr>
   {% empty %}<tr><td colspan="5">No {{ entity_label|lower }} records match your filters.</td></tr>{% endfor %}
   </tbody></table></div>
