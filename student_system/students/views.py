@@ -6,7 +6,8 @@ from django.db.models.deletion import ProtectedError
 from django.shortcuts import get_object_or_404, redirect, render
 
 from .forms import CourseForm, StudentForm, TeacherForm
-from .models import Course, Student, Teacher, preview_identifier
+from .models import Course, Student, preview_identifier
+from teachers.models import Teacher
 
 
 def home(request):

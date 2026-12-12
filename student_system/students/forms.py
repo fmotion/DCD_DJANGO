@@ -1,5 +1,5 @@
 from django import forms
-from .models import Course, Student, Teacher
+from .models import Course, Student
 from .validators import validate_gmail_address
 
 
@@ -30,12 +30,6 @@ class StudentForm(PersonForm):
         fields = ('first_name', 'middle_name', 'last_name', 'course', 'email')
 
 
-class TeacherForm(PersonForm):
-    class Meta:
-        model = Teacher
-        fields = ('first_name', 'middle_name', 'last_name', 'department', 'course', 'email')
-
-
 class CourseForm(forms.ModelForm):
     code = forms.CharField(max_length=20, min_length=2)
     name = forms.CharField(max_length=100, min_length=2)
@@ -46,3 +40,8 @@ class CourseForm(forms.ModelForm):
 
     def clean_code(self):
         return self.cleaned_data['code'].strip().upper()
+
+
+# Backward-compatible import for existing code. TeacherForm is maintained
+# in the separate teachers app.
+from teachers.forms import TeacherForm

@@ -95,21 +95,8 @@ class Student(PersonFields):
         return self.full_name
 
 
-class Teacher(PersonFields):
-    department = models.CharField(max_length=100)
-    course = models.ForeignKey(
-        Course,
-        to_field='code',
-        db_column='course',
-        on_delete=models.PROTECT,
-        related_name='teachers',
-        null=True,
-    )
+# Backward-compatible import for existing code. Teacher is maintained in
+# the separate teachers app.
+from teachers.models import Teacher
 
-    def save(self, *args, **kwargs):
-        if not self.pk:
-            self.id = next_identifier('TC')
-        super().save(*args, **kwargs)
 
-    def __str__(self):
-        return self.full_name

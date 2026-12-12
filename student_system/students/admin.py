@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Course, Student, Teacher
+from .models import Course, Student
 
 
 class PersonAdmin(admin.ModelAdmin):
@@ -14,11 +14,6 @@ class StudentAdmin(PersonAdmin):
     list_display = PersonAdmin.list_display + ('course',)
     list_filter = ('course',)
 
-
-@admin.register(Teacher)
-class TeacherAdmin(PersonAdmin):
-    list_display = PersonAdmin.list_display + ('course', 'department')
-    list_filter = ('course', 'department')
 
 
 @admin.register(Course)
