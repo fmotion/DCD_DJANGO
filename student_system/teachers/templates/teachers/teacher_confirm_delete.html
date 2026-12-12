@@ -1,0 +1,15 @@
+{% extends 'students/base.html' %}
+{% block title %}Delete Teacher | Student System{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Delete Teacher</h1></div>
+<section class="card">
+  <p>Delete <strong>{{ object.full_name }}</strong> ({{ object.pk }})?</p>
+  <form method="post">
+    {% csrf_token %}
+    <div class="actions">
+      <button class="btn danger" type="submit">Delete Teacher</button>
+      <a class="btn secondary" href="{% url 'teacher_detail' object.pk %}">Cancel</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

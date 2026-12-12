@@ -1,0 +1,23 @@
+{% extends 'students/base.html' %}
+{% block title %}{{ record.full_name }} | Teacher{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>{{ record.full_name|default:'Unnamed teacher' }}</h1><p class="muted">Teacher details · {{ record.pk }}</p></div>
+  <div class="actions">
+    <a class="btn secondary" href="{% url 'teacher_edit' record.pk %}">Edit</a>
+    <a class="btn danger" href="{% url 'teacher_delete' record.pk %}">Delete</a>
+    <a class="btn secondary" href="{% url 'teacher_list' %}">Back to list</a>
+  </div>
+</div>
+<section class="card">
+  <dl class="detail-grid">
+    <div><dt>First name</dt><dd>{{ record.first_name|default:'-' }}</dd></div>
+    <div><dt>Middle name</dt><dd>{{ record.middle_name|default:'-' }}</dd></div>
+    <div><dt>Last name</dt><dd>{{ record.last_name|default:'-' }}</dd></div>
+    <div><dt>Teacher Code</dt><dd>{{ record.pk }}</dd></div>
+    <div><dt>Department</dt><dd>{{ record.department|default:'-' }}</dd></div>
+    <div><dt>Course</dt><dd>{{ record.course|default:'-' }}</dd></div>
+    <div><dt>Email</dt><dd>{{ record.email|default:'-' }}</dd></div>
+  </dl>
+</section>
+{% endblock %}
