@@ -3,7 +3,7 @@ from django.urls import reverse
 from .forms import StudentForm, TeacherForm
 from .models import Course, Student, Teacher, IdentifierSequence
 
-
+# s
 class StudentTeacherCrudTests(TestCase):
     def setUp(self):
         self.course = Course.objects.create(code='BSIT', name='Computing')
